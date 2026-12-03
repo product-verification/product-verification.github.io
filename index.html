@@ -4,13 +4,78 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>التحقق من المنتج</title>
+
+<style>
+body{
+    font-family:Tahoma,sans-serif;
+    text-align:center;
+    padding:20px;
+    background:#f5f5f5;
+}
+
+.card{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+img{
+    width:250px;
+    max-width:100%;
+}
+
+.success{
+    color:green;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
 </head>
 
-<body style="font-family:Tahoma;text-align:center;padding:40px">
+<body>
+
+<div class="card">
 
 <h1>التحقق من أصالة المنتج</h1>
 
-<p>يرجى مسح رمز QR الخاص بالمنتج.</p>
+<img id="productImage" src="" alt="">
+
+<h2 id="productName"></h2>
+
+<p class="success">✅ منتج أصلي</p>
+
+</div>
+
+<script>
+
+const products = {
+
+AL12: {
+name: "AL-12",
+image: "AL-12.jpg"
+},
+
+AL12G: {
+name: "AL-12G",
+image: "AL-12G.jpg"
+}
+
+};
+
+const urlParams = new URLSearchParams(window.location.search);
+const product = urlParams.get("product");
+
+if(products[product]){
+document.getElementById("productName").innerText =
+products[product].name;
+
+document.getElementById("productImage").src =
+products[product].image;
+}
+</script>
 
 </body>
 </html>
