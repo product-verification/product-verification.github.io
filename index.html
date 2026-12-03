@@ -3,49 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>التحقق من أصالة المنتج</title>
+<title>التحقق من أصالة المنتج | الفجر للساعات</title>
 
 <style>
 
 *{
+    margin:0;
+    padding:0;
     box-sizing:border-box;
 }
 
 body{
-    margin:0;
-    padding:20px;
+    min-height:100vh;
+    background:#000;
     font-family:Tahoma,sans-serif;
-    background:#f4f6f9;
     display:flex;
     justify-content:center;
     align-items:center;
-    min-height:100vh;
+    padding:20px;
 }
 
 .card{
     width:100%;
     max-width:420px;
-    background:#fff;
-    border-radius:20px;
-    padding:25px;
+    background:#111;
+    border:1px solid #c9a86a;
+    border-radius:24px;
+    padding:30px 25px;
     text-align:center;
-    box-shadow:0 8px 25px rgba(0,0,0,0.12);
+    box-shadow:0 0 30px rgba(201,168,106,.15);
 }
 
 .logo{
     width:180px;
     max-width:90%;
-    margin-bottom:15px;
+    margin-bottom:20px;
 }
 
 h1{
-    font-size:24px;
-    margin:10px 0;
-    color:#222;
+    color:#c9a86a;
+    font-size:26px;
+    margin-bottom:8px;
 }
 
 .subtitle{
-    color:#666;
+    color:#d4d4d4;
     font-size:15px;
     margin-bottom:25px;
 }
@@ -53,52 +55,53 @@ h1{
 .product-image{
     width:100%;
     max-width:280px;
-    border-radius:12px;
-    margin-bottom:15px;
+    border-radius:16px;
+    border:2px solid #c9a86a;
+    margin-bottom:20px;
 }
 
 #productName{
-    color:#222;
-    font-size:22px;
-    margin:15px 0;
+    color:#fff;
+    font-size:24px;
+    margin-bottom:15px;
 }
 
 .success{
-    background:#e8f9ee;
-    color:#0a8f3d;
-    padding:12px;
-    border-radius:10px;
-    font-size:18px;
+    background:#1f3526;
+    color:#7dff9d;
+    border:1px solid #7dff9d;
+    border-radius:12px;
+    padding:14px;
     font-weight:bold;
+    font-size:18px;
 }
 
 .website-btn{
     display:inline-block;
     margin-top:20px;
-    padding:12px 24px;
-    background:#0d6efd;
-    color:white;
+    padding:14px 28px;
+    background:#c9a86a;
+    color:#000;
     text-decoration:none;
-    border-radius:10px;
-    font-size:16px;
+    border-radius:12px;
     font-weight:bold;
     transition:0.3s;
 }
 
 .website-btn:hover{
-    background:#0b5ed7;
+    background:#b8934d;
 }
 
 .footer{
-    margin-top:20px;
-    color:#888;
+    margin-top:25px;
+    color:#999;
     font-size:12px;
 }
 
-@media (max-width:480px){
+@media(max-width:480px){
 
     .card{
-        padding:20px;
+        padding:25px 20px;
     }
 
     .logo{
@@ -115,6 +118,10 @@ h1{
 
     .success{
         font-size:16px;
+    }
+
+    .website-btn{
+        width:100%;
     }
 }
 
@@ -138,7 +145,7 @@ h1{
 <h2 id="productName"></h2>
 
 <p class="success">
-✅ منتج أصلي
+✅ تم التحقق من أصالة المنتج
 </p>
 
 <a href="https://alfajr.com/" class="website-btn" target="_blank">
@@ -146,7 +153,7 @@ h1{
 </a>
 
 <div class="footer">
-جميع الحقوق محفوظة © الفجر للساعات
+© الفجر للساعات الفاخرة
 </div>
 
 </div>
