@@ -22,7 +22,12 @@ body{
     box-shadow:0 2px 10px rgba(0,0,0,.1);
 }
 
-img{
+.logo{
+    width:180px;
+    margin-bottom:15px;
+}
+
+.product-image{
     width:250px;
     max-width:100%;
 }
@@ -32,6 +37,11 @@ img{
     font-size:22px;
     font-weight:bold;
 }
+
+.subtitle{
+    color:#555;
+    margin-bottom:20px;
+}
 </style>
 </head>
 
@@ -39,9 +49,13 @@ img{
 
 <div class="card">
 
-<h1>التحقق من أصالة المنتج</h1>
+<img src="alfajr-logo.png" alt="شعار الفجر" class="logo">
 
-<img id="productImage" src="" alt="">
+<h1>الفجر للساعات</h1>
+
+<p class="subtitle">التحقق من أصالة المنتج</p>
+
+<img id="productImage" class="product-image" src="" alt="">
 
 <h2 id="productName"></h2>
 
@@ -75,6 +89,7 @@ products[product].name;
 document.getElementById("productImage").src =
 products[product].image;
 }
+
 </script>
 
 </body>
