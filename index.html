@@ -3,45 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>التحقق من المنتج</title>
+<title>التحقق من أصالة المنتج</title>
 
 <style>
+
+*{
+    box-sizing:border-box;
+}
+
 body{
-    font-family:Tahoma,sans-serif;
-    text-align:center;
+    margin:0;
     padding:20px;
-    background:#f5f5f5;
+    font-family:Tahoma,sans-serif;
+    background:#f4f6f9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
 }
 
 .card{
-    max-width:500px;
-    margin:auto;
-    background:white;
-    padding:20px;
-    border-radius:15px;
-    box-shadow:0 2px 10px rgba(0,0,0,.1);
+    width:100%;
+    max-width:420px;
+    background:#fff;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,0.12);
 }
 
 .logo{
     width:180px;
+    max-width:90%;
     margin-bottom:15px;
 }
 
-.product-image{
-    width:250px;
-    max-width:100%;
-}
-
-.success{
-    color:green;
-    font-size:22px;
-    font-weight:bold;
+h1{
+    font-size:24px;
+    margin:10px 0;
+    color:#222;
 }
 
 .subtitle{
-    color:#555;
-    margin-bottom:20px;
+    color:#666;
+    font-size:15px;
+    margin-bottom:25px;
 }
+
+.product-image{
+    width:100%;
+    max-width:280px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+#productName{
+    color:#222;
+    font-size:22px;
+    margin:15px 0;
+}
+
+.success{
+    background:#e8f9ee;
+    color:#0a8f3d;
+    padding:12px;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.footer{
+    margin-top:20px;
+    color:#888;
+    font-size:12px;
+}
+
+@media (max-width:480px){
+
+    .card{
+        padding:20px;
+    }
+
+    .logo{
+        width:150px;
+    }
+
+    h1{
+        font-size:22px;
+    }
+
+    #productName{
+        font-size:20px;
+    }
+
+    .success{
+        font-size:16px;
+    }
+}
+
 </style>
 </head>
 
@@ -53,13 +112,21 @@ body{
 
 <h1>الفجر للساعات</h1>
 
-<p class="subtitle">التحقق من أصالة المنتج</p>
+<p class="subtitle">
+التحقق من أصالة المنتج
+</p>
 
-<img id="productImage" class="product-image" src="" alt="">
+<img id="productImage" class="product-image" src="" alt="صورة المنتج">
 
 <h2 id="productName"></h2>
 
-<p class="success">✅ منتج أصلي</p>
+<p class="success">
+✅ منتج أصلي
+</p>
+
+<div class="footer">
+جميع الحقوق محفوظة © الفجر للساعات
+</div>
 
 </div>
 
@@ -83,11 +150,13 @@ const urlParams = new URLSearchParams(window.location.search);
 const product = urlParams.get("product");
 
 if(products[product]){
+
 document.getElementById("productName").innerText =
 products[product].name;
 
 document.getElementById("productImage").src =
 products[product].image;
+
 }
 
 </script>
