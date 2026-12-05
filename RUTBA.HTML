@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>التحقق من المنتج | الرحاب</title>
+<title>AL-REHAB Product Verification</title>
 
 <style>
 
@@ -12,92 +12,103 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Tahoma,sans-serif;
+font-family:Arial, sans-serif;
 }
 
 body{
-background:#f4f5f7;
+background:#f4f6f9;
+min-height:100vh;
 padding:20px;
+display:flex;
+align-items:center;
+justify-content:center;
 }
 
 .container{
-max-width:600px;
-margin:auto;
-background:#fff;
+width:100%;
+max-width:650px;
+background:#ffffff;
 border-radius:25px;
 overflow:hidden;
-box-shadow:0 8px 25px rgba(0,0,0,.12);
+box-shadow:0 15px 40px rgba(0,0,0,.15);
 }
 
 .header{
 background:linear-gradient(135deg,#1f1d67,#2d2b8c);
-padding:30px;
+padding:35px 20px;
 text-align:center;
 }
 
 .header img{
-max-width:240px;
+max-width:280px;
 width:100%;
 }
 
-.product{
+.content{
 padding:30px;
-text-align:center;
 }
 
-.product img{
+.product-image{
+text-align:center;
+margin-bottom:25px;
+}
+
+.product-image img{
 width:100%;
 max-width:420px;
-border-radius:15px;
+border-radius:18px;
+box-shadow:0 8px 25px rgba(0,0,0,.08);
 }
 
 .product-name{
-font-size:28px;
-font-weight:bold;
-color:#1f1d67;
-margin-top:20px;
-}
-
-.status{
-margin:25px;
-padding:20px;
-background:#fef7e5;
-border:2px solid #d7b340;
-border-radius:15px;
 text-align:center;
+font-size:30px;
+font-weight:700;
+color:#1f1d67;
+margin-bottom:25px;
 }
 
-.status h2{
+.success-box{
+background:#fff9e8;
+border:2px solid #d7b340;
+border-radius:18px;
+padding:25px;
+text-align:center;
+margin-bottom:25px;
+}
+
+.success-box h2{
 color:#1f1d67;
+font-size:28px;
 margin-bottom:10px;
 }
 
-.status p{
-font-size:18px;
-color:#444;
+.success-box p{
+color:#555;
+font-size:17px;
+line-height:1.6;
 }
 
-.verify{
-padding:0 25px 30px;
-}
-
-.info{
-background:#f7f8fa;
-padding:15px;
-margin-bottom:12px;
-border-radius:12px;
+.info-card{
+background:#f7f8fb;
+border-radius:15px;
+padding:18px;
+margin-bottom:15px;
 }
 
 .label{
 font-size:13px;
-color:#888;
-margin-bottom:4px;
+color:#777;
+margin-bottom:5px;
+text-transform:uppercase;
+letter-spacing:1px;
 }
 
 .value{
-font-size:18px;
-font-weight:bold;
+font-size:20px;
+font-weight:700;
 color:#222;
+word-break:break-word;
 }
 
 .footer{
@@ -108,6 +119,18 @@ padding:18px;
 font-size:14px;
 }
 
+.genuine-badge{
+display:inline-block;
+background:#d7b340;
+color:#ffffff;
+padding:10px 18px;
+border-radius:30px;
+font-weight:bold;
+margin-bottom:15px;
+font-size:14px;
+letter-spacing:1px;
+}
+
 </style>
 </head>
 
@@ -116,55 +139,63 @@ font-size:14px;
 <div class="container">
 
 <div class="header">
-<img src="REHAB-LOGO.JPG" alt="AL REHAB">
+<img src="REHAB-LOGO.png" alt="AL-REHAB Logo">
 </div>
 
-<div class="product">
-<img src="REHAB6ML.jpg" alt="AL REHAB PERFUME">
+<div class="content">
+
+<div class="product-image">
+<img src="REHAB6ML.jpg" alt="AL-REHAB Perfume Collection">
+</div>
 
 <div class="product-name">
-مجموعة زيوت عطرية 6 مل
-</div>
-</div>
-
-<div class="status">
-<h2>✅ تم التحقق بنجاح</h2>
-<p>هذا المنتج أصلي ومسجل ضمن منتجات الرحاب.</p>
+AL‑REHAB 6ml Perfume Collection
 </div>
 
-<div class="verify">
+<div class="success-box">
 
-<div class="info">
-<div class="label">رمز التحقق</div>
+<div class="genuine-badge">
+GENUINE PRODUCT
+</div>
+
+<h2>✓ Authentication Successful</h2>
+
+<p>
+This product has been verified as an authentic
+AL‑REHAB® product.
+</p>
+
+</div>
+
+<div class="info-card">
+<div class="label">Verification Code</div>
 <div class="value" id="code">RH784512</div>
 </div>
 
-<div class="info">
-<div class="label">وقت التحقق</div>
-<div class="value" id="date"></div>
+<div class="info-card">
+<div class="label">Verification Date</div>
+<div class="value" id="verifyDate"></div>
 </div>
 
 </div>
 
 <div class="footer">
-AL-REHAB® Official Verification System
+AL‑REHAB® Official Verification System
 </div>
 
 </div>
 
 <script>
 
-document.getElementById('date').innerHTML =
-new Date().toLocaleString('ar-SA');
+document.getElementById("verifyDate").textContent =
+new Date().toLocaleString("en-US");
 
-const params =
-new URLSearchParams(window.location.search);
+const params = new URLSearchParams(window.location.search);
 
-const code =
-params.get('code');
+const code = params.get("code");
 
 if(code){
-document.getElementById('code').textContent = code;
+document.getElementById("code").textContent = code;
 }
 
 </script>
