@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التحقق من المنتج</title>
+
+<style>
+body{
+    font-family:Tahoma,sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,.1);
+}
+
+img{
+    width:220px;
+    border-radius:10px;
+}
+
+h1{
+    color:#222;
+}
+
+.valid{
+    color:#0a8f3d;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.invalid{
+    color:#d60000;
+    font-size:24px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <img src="rutbah.jpg" alt="RUTBAH">
+
+    <h1>RUTBAH ADYAN BY ANFAR</h1>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+// الأكواد الأصلية
+const validCodes = [
+'RUT001',
+'RUT002',
+'RUT003',
+'RUT004'
+];
+
+// قراءة الكود من الرابط
+const params = new URLSearchParams(window.location.search);
+const code = params.get('code');
+
+const result = document.getElementById('result');
+
+if(validCodes.includes(code)){
+    result.innerHTML = `
+    <p class="valid">✅ منتج أصلي</p>
+    <p>رقم التحقق: ${code}</p>`;
+}else{
+    result.innerHTML = `
+    <p class="invalid">❌ كود غير معروف</p>`;
+}
+
+</script>
+
+</body>
+</html>
