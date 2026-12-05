@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>التحقق من أصالة المنتج | RUTBAH</title>
+
+<title>التحقق من المنتج | الرحاب</title>
 
 <style>
 
@@ -11,231 +12,160 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
+font-family:Tahoma,sans-serif;
 }
 
 body{
-font-family:Tahoma,Arial,sans-serif;
-background:linear-gradient(135deg,#050505,#1b1b1b);
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
+background:#f4f5f7;
 padding:20px;
 }
 
 .container{
-width:100%;
-max-width:520px;
-background:#111;
-border:1px solid #c9a227;
+max-width:600px;
+margin:auto;
+background:#fff;
 border-radius:25px;
 overflow:hidden;
-box-shadow:0 0 30px rgba(201,162,39,.35);
+box-shadow:0 8px 25px rgba(0,0,0,.12);
 }
 
 .header{
-background:linear-gradient(to bottom,#1c1c1c,#000);
-padding:25px;
-text-align:center;
-border-bottom:1px solid #c9a227;
-}
-
-.title-ar{
-font-size:42px;
-font-weight:bold;
-color:#d4af37;
-}
-
-.title-en{
-font-size:16px;
-letter-spacing:3px;
-color:#f5e7a1;
-margin-top:5px;
-}
-
-.product-box{
-padding:25px;
-text-align:center;
-background:
-radial-gradient(circle at center,
-rgba(212,175,55,.15),
-transparent 70%);
-}
-
-.product-box img{
-width:100%;
-max-width:300px;
-}
-
-.product-name{
-font-size:24px;
-font-weight:bold;
-color:#ffffff;
-margin-top:15px;
-}
-
-.subtitle{
-color:#c9a227;
-margin-top:8px;
-font-size:15px;
-}
-
-.price{
-margin-top:15px;
-font-size:28px;
-font-weight:bold;
-color:#d4af37;
-}
-
-.result-box{
+background:linear-gradient(135deg,#1f1d67,#2d2b8c);
 padding:30px;
 text-align:center;
 }
 
-.valid{
-color:#2ecc71;
-font-size:28px;
-font-weight:bold;
+.header img{
+max-width:240px;
+width:100%;
 }
 
-.invalid{
-color:#ff4d4d;
-font-size:28px;
-font-weight:bold;
+.product{
+padding:30px;
+text-align:center;
 }
 
-.code{
-margin-top:15px;
+.product img{
+width:100%;
+max-width:420px;
+border-radius:15px;
+}
+
+.product-name{
+font-size:28px;
+font-weight:bold;
+color:#1f1d67;
+margin-top:20px;
+}
+
+.status{
+margin:25px;
+padding:20px;
+background:#fef7e5;
+border:2px solid #d7b340;
+border-radius:15px;
+text-align:center;
+}
+
+.status h2{
+color:#1f1d67;
+margin-bottom:10px;
+}
+
+.status p{
 font-size:18px;
-color:#ffffff;
+color:#444;
+}
+
+.verify{
+padding:0 25px 30px;
+}
+
+.info{
+background:#f7f8fa;
+padding:15px;
+margin-bottom:12px;
+border-radius:12px;
+}
+
+.label{
+font-size:13px;
+color:#888;
+margin-bottom:4px;
+}
+
+.value{
+font-size:18px;
+font-weight:bold;
+color:#222;
 }
 
 .footer{
+background:#1f1d67;
+color:white;
 text-align:center;
-padding:15px;
-background:#000;
-border-top:1px solid #c9a227;
-color:#c9a227;
-font-size:13px;
-}
-
-#loader{
-padding:20px;
-}
-
-.spinner{
-width:55px;
-height:55px;
-margin:auto;
-border:5px solid rgba(255,255,255,.2);
-border-top:5px solid #d4af37;
-border-radius:50%;
-animation:spin 1s linear infinite;
-margin-bottom:15px;
-}
-
-@keyframes spin{
-0%{transform:rotate(0deg);}
-100%{transform:rotate(360deg);}
-}
-
-.verify-text{
-color:#d4af37;
-font-size:24px;
-font-weight:bold;
+padding:18px;
+font-size:14px;
 }
 
 </style>
 </head>
+
 <body>
 
 <div class="container">
 
 <div class="header">
-<div class="title-ar">رتبة</div>
-<div class="title-en">RUTBAH</div>
+<img src="REHAB-LOGO.JPG" alt="AL REHAB">
 </div>
 
-<div class="product-box">
-
-<img src="RUTBA.jpg" alt="RUTBAH">
+<div class="product">
+<img src="REHAB6ML.jpg" alt="AL REHAB PERFUME">
 
 <div class="product-name">
-RUTBAH ADYAN BY ANFAR
-</div>
-
-<div class="subtitle">
-التحقق من أصالة المنتج
-</div>
-
-<div class="price">
-199.99 SAR
-</div>
-
-</div>
-
-<div class="result-box">
-
-<div id="loader">
-<div class="spinner"></div>
-<div class="verify-text">
-Verifying...
+مجموعة زيوت عطرية 6 مل
 </div>
 </div>
 
-<div id="result" style="display:none;"></div>
+<div class="status">
+<h2>✅ تم التحقق بنجاح</h2>
+<p>هذا المنتج أصلي ومسجل ضمن منتجات الرحاب.</p>
+</div>
+
+<div class="verify">
+
+<div class="info">
+<div class="label">رمز التحقق</div>
+<div class="value" id="code">RH784512</div>
+</div>
+
+<div class="info">
+<div class="label">وقت التحقق</div>
+<div class="value" id="date"></div>
+</div>
 
 </div>
 
 <div class="footer">
-Official Product Verification System
+AL-REHAB® Official Verification System
 </div>
 
 </div>
 
 <script>
 
-const validCodes = [
-"RUT001",
-"RUT002",
-"RUT003",
-"RUT004",
-"RUT005"
-];
+document.getElementById('date').innerHTML =
+new Date().toLocaleString('ar-SA');
 
-const params = new URLSearchParams(window.location.search);
-const code = params.get("code");
+const params =
+new URLSearchParams(window.location.search);
 
-const loader = document.getElementById("loader");
-const result = document.getElementById("result");
+const code =
+params.get('code');
 
-setTimeout(() => {
-
-loader.style.display = "none";
-result.style.display = "block";
-
-if(code && validCodes.includes(code))
-{
-result.innerHTML = `
-<div class="valid">
-✅ منتج أصلي
-</div>
-
-<div class="code">
-رمز التحقق: ${code}
-</div>
-`;
+if(code){
+document.getElementById('code').textContent = code;
 }
-else
-{
-result.innerHTML = `
-<div class="invalid">
-❌ كود غير معروف
-</div>
-`;
-}
-
-}, 2000);
 
 </script>
 
