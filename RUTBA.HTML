@@ -80,8 +80,15 @@ margin-top:8px;
 font-size:15px;
 }
 
+.price{
+margin-top:15px;
+font-size:28px;
+font-weight:bold;
+color:#d4af37;
+}
+
 .result-box{
-padding:25px;
+padding:30px;
 text-align:center;
 }
 
@@ -112,9 +119,30 @@ color:#c9a227;
 font-size:13px;
 }
 
-.loader{
+#loader{
+padding:20px;
+}
+
+.spinner{
+width:55px;
+height:55px;
+margin:auto;
+border:5px solid rgba(255,255,255,.2);
+border-top:5px solid #d4af37;
+border-radius:50%;
+animation:spin 1s linear infinite;
+margin-bottom:15px;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+.verify-text{
 color:#d4af37;
-font-size:18px;
+font-size:24px;
+font-weight:bold;
 }
 
 </style>
@@ -129,19 +157,34 @@ font-size:18px;
 </div>
 
 <div class="product-box">
+
 <img src="RUTBA.jpg" alt="RUTBAH">
-<div class="product-name">RUTBAH ADYAN BY ANFAR</div>
+
+<div class="product-name">
+RUTBAH ADYAN BY ANFAR
+</div>
+
 <div class="subtitle">
 التحقق من أصالة المنتج
 </div>
+
+<div class="price">
+199.99 SAR
+</div>
+
 </div>
 
 <div class="result-box">
-<div id="result">
-<div class="loader">
-جاري التحقق من المنتج...
+
+<div id="loader">
+<div class="spinner"></div>
+<div class="verify-text">
+Verifying...
 </div>
 </div>
+
+<div id="result" style="display:none;"></div>
+
 </div>
 
 <div class="footer">
@@ -149,3 +192,52 @@ Official Product Verification System
 </div>
 
 </div>
+
+<script>
+
+const validCodes = [
+"RUT001",
+"RUT002",
+"RUT003",
+"RUT004",
+"RUT005"
+];
+
+const params = new URLSearchParams(window.location.search);
+const code = params.get("code");
+
+const loader = document.getElementById("loader");
+const result = document.getElementById("result");
+
+setTimeout(() => {
+
+loader.style.display = "none";
+result.style.display = "block";
+
+if(code && validCodes.includes(code))
+{
+result.innerHTML = `
+<div class="valid">
+✅ منتج أصلي
+</div>
+
+<div class="code">
+رمز التحقق: ${code}
+</div>
+`;
+}
+else
+{
+result.innerHTML = `
+<div class="invalid">
+❌ كود غير معروف
+</div>
+`;
+}
+
+}, 2000);
+
+</script>
+
+</body>
+</html>
