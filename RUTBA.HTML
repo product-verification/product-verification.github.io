@@ -3,86 +3,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>التحقق من المنتج</title>
+<title>التحقق من أصالة المنتج | RUTBAH</title>
 
 <style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
 body{
-    font-family:Tahoma,sans-serif;
-    background:#f5f5f5;
-    margin:0;
-    padding:20px;
-    text-align:center;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(135deg,#050505,#1b1b1b);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
 }
 
 .container{
-    max-width:500px;
-    margin:auto;
-    background:#fff;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 0 15px rgba(0,0,0,.1);
+width:100%;
+max-width:520px;
+background:#111;
+border:1px solid #c9a227;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 0 30px rgba(201,162,39,.35);
 }
 
-img{
-    width:220px;
-    border-radius:10px;
+.header{
+background:linear-gradient(to bottom,#1c1c1c,#000);
+padding:25px;
+text-align:center;
+border-bottom:1px solid #c9a227;
 }
 
-h1{
-    color:#222;
+.title-ar{
+font-size:42px;
+font-weight:bold;
+color:#d4af37;
+}
+
+.title-en{
+font-size:16px;
+letter-spacing:3px;
+color:#f5e7a1;
+margin-top:5px;
+}
+
+.product-box{
+padding:25px;
+text-align:center;
+background:
+radial-gradient(circle at center,
+rgba(212,175,55,.15),
+transparent 70%);
+}
+
+.product-box img{
+width:100%;
+max-width:300px;
+}
+
+.product-name{
+font-size:24px;
+font-weight:bold;
+color:#ffffff;
+margin-top:15px;
+}
+
+.subtitle{
+color:#c9a227;
+margin-top:8px;
+font-size:15px;
+}
+
+.result-box{
+padding:25px;
+text-align:center;
 }
 
 .valid{
-    color:#0a8f3d;
-    font-size:24px;
-    font-weight:bold;
+color:#2ecc71;
+font-size:28px;
+font-weight:bold;
 }
 
 .invalid{
-    color:#d60000;
-    font-size:24px;
-    font-weight:bold;
+color:#ff4d4d;
+font-size:28px;
+font-weight:bold;
 }
+
+.code{
+margin-top:15px;
+font-size:18px;
+color:#ffffff;
+}
+
+.footer{
+text-align:center;
+padding:15px;
+background:#000;
+border-top:1px solid #c9a227;
+color:#c9a227;
+font-size:13px;
+}
+
+.loader{
+color:#d4af37;
+font-size:18px;
+}
+
 </style>
 </head>
 <body>
 
 <div class="container">
 
-    <img src="rutbah.jpg" alt="RUTBAH">
-
-    <h1>RUTBAH ADYAN BY ANFAR</h1>
-
-    <div id="result"></div>
-
+<div class="header">
+<div class="title-ar">رتبة</div>
+<div class="title-en">RUTBAH</div>
 </div>
 
-<script>
+<div class="product-box">
+<img src="RUTBA.jpg" alt="RUTBAH">
+<div class="product-name">RUTBAH ADYAN BY ANFAR</div>
+<div class="subtitle">
+التحقق من أصالة المنتج
+</div>
+</div>
 
-// الأكواد الأصلية
-const validCodes = [
-'RUT001',
-'RUT002',
-'RUT003',
-'RUT004'
-];
+<div class="result-box">
+<div id="result">
+<div class="loader">
+جاري التحقق من المنتج...
+</div>
+</div>
+</div>
 
-// قراءة الكود من الرابط
-const params = new URLSearchParams(window.location.search);
-const code = params.get('code');
+<div class="footer">
+Official Product Verification System
+</div>
 
-const result = document.getElementById('result');
-
-if(validCodes.includes(code)){
-    result.innerHTML = `
-    <p class="valid">✅ منتج أصلي</p>
-    <p>رقم التحقق: ${code}</p>`;
-}else{
-    result.innerHTML = `
-    <p class="invalid">❌ كود غير معروف</p>`;
-}
-
-</script>
-
-</body>
-</html>
+</div>
