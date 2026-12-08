@@ -7,6 +7,7 @@
 <title>ONE MAN SHOW LABEL</title>
 
 <style>
+
 @page{
     size:100mm 50mm;
     margin:0;
@@ -15,96 +16,119 @@
 body{
     margin:0;
     padding:0;
-    background:#fff;
     font-family:Arial,sans-serif;
+    background:white;
 }
 
 .label{
     width:100mm;
     height:50mm;
-    border:1px solid #000;
+    border:2px solid #000;
     display:flex;
+    box-sizing:border-box;
 }
 
 .left{
-    width:40%;
+    width:35%;
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
-    padding:3mm;
-    border-right:1px solid #ddd;
+    padding:4mm;
+    border-right:1px solid #dcdcdc;
 }
 
 .product-image{
-    max-width:32mm;
+    max-width:26mm;
     max-height:22mm;
     object-fit:contain;
+    margin-bottom:2mm;
 }
 
 .brand{
-    margin-top:2mm;
     font-size:8pt;
     font-weight:bold;
     text-align:center;
 }
 
 .right{
-    width:60%;
-    padding:3mm;
+    width:65%;
+    padding:3mm 4mm;
     display:flex;
     flex-direction:column;
     justify-content:space-between;
 }
 
 .title{
-    font-size:14pt;
-    font-weight:bold;
-    color:#000;
+    font-size:16pt;
+    font-weight:900;
+    line-height:1;
 }
 
 .subtitle{
-    font-size:8pt;
+    font-size:9pt;
     color:#444;
+    margin-top:1mm;
+}
+
+.middle{
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
 .qr{
-    width:25mm;
-    height:25mm;
-    margin:auto;
+    width:18mm;
+    height:18mm;
 }
 
 .code{
     text-align:center;
-    font-size:9pt;
+    font-size:10pt;
     font-weight:bold;
+    margin-top:1mm;
 }
 
 .verify{
     text-align:center;
-    font-size:8pt;
     color:#008000;
+    font-size:9pt;
     font-weight:bold;
 }
 
-.website{
+.instructions{
     text-align:center;
-    font-size:7pt;
+    font-size:6pt;
+    color:#555;
+    line-height:1.3;
+    margin-top:1mm;
 }
-</style>
-</head>
 
+.footer{
+    text-align:center;
+    font-size:6pt;
+    color:#222;
+    border-top:1px solid #ddd;
+    padding-top:1mm;
+}
+
+</style>
+
+</head>
 <body>
 
 <div class="label">
 
     <div class="left">
+
         <img src="ONE-MAN-SHOW.jpg"
-             class="product-image"
-             alt="ONE MAN SHOW">
+             alt="ONE MAN SHOW"
+             class="product-image">
+
         <div class="brand">
             Jacques Bogart
         </div>
+
     </div>
 
     <div class="right">
@@ -119,10 +143,11 @@ body{
             </div>
         </div>
 
-        <!-- استبدل qr.png بصورة الكيو آر -->
-        <img src="qr.png"
-             class="qr"
-             alt="QR Code">
+        <div class="middle">
+            <img src="qr.png"
+                 alt="QR Code"
+                 class="qr">
+        </div>
 
         <div class="code">
             OMS-000001
@@ -132,8 +157,14 @@ body{
             Scan to Verify
         </div>
 
-        <div class="website">
-            www.jacques-bogart.com
+        <div class="instructions">
+            Scan the QR code to verify the authenticity
+            of this product through the official
+            verification page.
+        </div>
+
+        <div class="footer">
+            Official Brand Website: www.jacques-bogart.com
         </div>
 
     </div>
