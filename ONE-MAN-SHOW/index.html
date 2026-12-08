@@ -1,55 +1,52 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>ONE MAN SHOW Verification</title>
 
 <style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
 
 body{
-margin:0;
-background:#101010;
-font-family:Tahoma,sans-serif;
+background:linear-gradient(135deg,#111,#333);
 display:flex;
 justify-content:center;
 align-items:center;
 min-height:100vh;
+padding:20px;
 }
 
 .card{
-width:90%;
-max-width:450px;
-background:white;
+background:#fff;
+max-width:500px;
+width:100%;
 border-radius:20px;
 overflow:hidden;
-box-shadow:0 0 30px rgba(0,0,0,.35);
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+text-align:center;
 }
 
-.top{
-background:linear-gradient(135deg,#1c1c1c,#555);
+.header{
+background:linear-gradient(135deg,#000,#444);
 padding:30px;
-text-align:center;
-}
-
-.top h1{
 color:#d4af37;
-margin:0;
 }
 
-.image{
-padding:20px;
-text-align:center;
+.header h1{
+font-size:34px;
 }
 
-.image img{
+.product-image{
 width:220px;
-max-width:100%;
-}
-
-.success{
-text-align:center;
-padding:10px 25px 30px;
+margin:25px auto;
+display:block;
 }
 
 .check{
@@ -57,56 +54,74 @@ font-size:70px;
 color:#28a745;
 }
 
-.success h2{
+.status{
+font-size:28px;
+font-weight:bold;
 color:#28a745;
-margin:10px 0;
+margin-top:10px;
 }
 
-.success p{
-color:#666;
+.text{
+padding:20px 30px;
+color:#555;
 line-height:1.8;
+}
+
+.button{
+display:inline-block;
+margin:20px;
+padding:14px 28px;
+background:#000;
+color:#fff;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+transition:.3s;
+}
+
+.button:hover{
+background:#d4af37;
+color:#000;
 }
 
 .footer{
 background:#111;
-color:#fff;
-text-align:center;
+color:white;
 padding:15px;
 font-size:13px;
 }
-
 </style>
-</head>
 
+</head>
 <body>
 
 <div class="card">
 
-<div class="top">
+<div class="header">
 <h1>ONE MAN SHOW</h1>
 </div>
 
-<div class="image">
-<img src="ONE-MAN-SHOW.jpg">
-</div>
+<img src="ONE-MAN-SHOW.jpg" class="product-image" alt="ONE MAN SHOW">
 
-<div class="success">
 <div class="check">✓</div>
 
-<h2>تم التحقق من أصالة المنتج</h2>
-
-<p>
-هذا المنتج أصلي وتم التحقق منه بنجاح.
-</p>
-
-<p>
-Jacques Bogart
-</p>
-
+<div class="status">
+AUTHENTIC PRODUCT
 </div>
 
+<div class="text">
+This product has been successfully verified as genuine.
+Thank you for choosing authentic fragrances.
+</div>
+
+<a href="https://www.ted-lapidus.com/fr/parfums"
+target="_blank"
+class="button">
+Visit Official Website
+</a>
+
 <div class="footer">
-ONE MAN SHOW OFFICIAL VERIFICATION
+PRODUCT VERIFICATION SYSTEM
 </div>
 
 </div>
