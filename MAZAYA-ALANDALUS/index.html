@@ -1,1 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAJAR ASWAD | MAZAYA AL ANDALUS</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080909;
+ color:#f5f0e5;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+.container{
+ max-width:480px;
+ margin:auto;
+ padding:30px 20px 50px;
+}
+.logo{
+ width:155px;
+ max-width:80%;
+ object-fit:contain;
+ margin:10px auto 20px;
+}
+.brand{
+ color:#d8b66c;
+ letter-spacing:3px;
+ font-size:13px;
+}
+.arabic{
+ font-family:Georgia,serif;
+ color:#d6bd86;
+ font-size:20px;
+ margin:16px 0 26px;
+}
+.card{
+ background:linear-gradient(145deg,#1c1b18,#101110);
+ border:1px solid #8d713e;
+ border-radius:22px;
+ padding:28px 18px;
+ box-shadow:0 15px 45px #0009;
+}
+.verify-icon{
+ width:94px;
+ height:94px;
+ margin:0 auto 18px;
+ position:relative;
+}
+.spinner{
+ width:94px;
+ height:94px;
+ border:4px solid #3a3325;
+ border-top-color:#d6b46b;
+ border-radius:50%;
+ animation:spin .8s linear infinite;
+}
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+.check{
+ display:none;
+ width:94px;
+ height:94px;
+}
+.check circle{
+ fill:none;
+ stroke:#26c76f;
+ stroke-width:4;
+ stroke-dasharray:290;
+ stroke-dashoffset:290;
+ animation:draw .65s ease forwards;
+}
+.check path{
+ fill:none;
+ stroke:#26c76f;
+ stroke-width:7;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+ stroke-dasharray:80;
+ stroke-dashoffset:80;
+ animation:draw .5s ease .55s forwards;
+}
+@keyframes draw{
+ to{stroke-dashoffset:0}
+}
+.status{
+ font-size:22px;
+ color:#43db87;
+ font-weight:bold;
+ opacity:0;
+ transition:opacity .5s;
+}
+.substatus{
+ color:#bcb8ae;
+ font-size:13px;
+ line-height:1.7;
+ margin:12px 0;
+}
+.product{
+ width:100%;
+ max-width:290px;
+ max-height:330px;
+ object-fit:contain;
+ border-radius:12px;
+ margin:26px auto 15px;
+}
+h1{
+ font-size:29px;
+ letter-spacing:2px;
+ color:#e9cf91;
+ margin:10px 0;
+}
+.category{
+ color:#aaa59a;
+ letter-spacing:2px;
+ font-size:12px;
+}
+.divider{
+ height:1px;
+ background:linear-gradient(to right,transparent,#a88849,transparent);
+ margin:24px 0;
+}
+.price{
+ font-size:30px;
+ font-weight:bold;
+ color:#e4c37e;
+}
+.price small{
+ font-size:14px;
+}
+.reviews{
+ margin-top:18px;
+ color:#c8c4ba;
+ font-size:14px;
+}
+.stars{
+ color:#e5b94f;
+ font-size:23px;
+ letter-spacing:3px;
+ margin-bottom:8px;
+}
+.footer{
+ color:#8f8b82;
+ font-size:11px;
+ line-height:1.8;
+ margin-top:32px;
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<img class="logo" src="LOGO-MAZAYA.JPG" alt="Mazaya Al Andalus Logo">
+
+<div class="brand">MAZAYA AL ANDALUS</div>
+<div class="arabic" lang="ar" dir="rtl">
+أصالةٌ من عبق الأندلس
+</div>
+
+<section class="card">
+
+<div class="verify-icon">
+<div class="spinner" id="spinner"></div>
+
+<svg class="check" id="check"
+ viewBox="0 0 100 100"
+ aria-label="Verification animation">
+<circle cx="50" cy="50" r="46"/>
+<path d="M27 51 L43 66 L73 34"/>
+</svg>
+</div>
+
+<div class="status" id="status">
+Authenticity Verified
+</div>
+
+<p class="substatus" id="message" aria-live="polite">
+Verifying product information...
+</p>
+
+<div class="divider"></div>
+
+<img class="product" src="HAJAR.JPG" alt="Hajar Aswad Product">
+
+<div class="category">EXCLUSIVE COLLECTION</div>
+<h1>HAJAR ASWAD</h1>
+
+<p class="substatus">
+An expression of timeless elegance,<br>
+inspired by the heritage of Al Andalus.
+</p>
+
+<div class="divider"></div>
+
+<div class="price">
+<small>SAR</small> 399
+</div>
+
+<div class="reviews">
+<div class="stars" aria-hidden="true">★★★★★</div>
+109 Customer Reviews
+</div>
+
+</section>
+
+<div class="footer">
+MAZAYA AL ANDALUS<br>
+Elegance • Heritage • Authenticity<br>
+© 2026 MAZAYA AL ANDALUS
+</div>
+
+</main>
+
+<script>
+window.addEventListener("DOMContentLoaded",function(){
+ const spinner=document.getElementById("spinner");
+ const check=document.getElementById("check");
+ const status=document.getElementById("status");
+ const message=document.getElementById("message");
+
+ setTimeout(function(){
+  spinner.style.display="none";
+  check.style.display="block";
+
+  setTimeout(function(){
+   status.style.opacity="1";
+   message.textContent=
+    "Product information displayed successfully.";
+  },1050);
+
+ },2500);
+});
+</script>
+
+</body>
+</html>
