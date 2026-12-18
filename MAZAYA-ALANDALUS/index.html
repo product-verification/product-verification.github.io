@@ -2,237 +2,429 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>HAJAR ASWAD | MAZAYA AL ANDALUS</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#080909;
- color:#f5f0e5;
- font-family:Arial,sans-serif;
- text-align:center;
+* {
+    box-sizing: border-box;
 }
-.container{
- max-width:480px;
- margin:auto;
- padding:30px 20px 50px;
+
+html {
+    min-height: 100%;
 }
-.logo{
- width:155px;
- max-width:80%;
- object-fit:contain;
- margin:10px auto 20px;
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #fff;
+    text-align: center;
+
+    background-image:
+        linear-gradient(
+            rgba(0,0,0,0.45),
+            rgba(0,0,0,0.72)
+        ),
+        url("MAKKAH.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-color: #080808;
 }
-.brand{
- color:#d8b66c;
- letter-spacing:3px;
- font-size:13px;
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 16px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
-.arabic{
- font-family:Georgia,serif;
- color:#d6bd86;
- font-size:20px;
- margin:16px 0 26px;
+
+.logo {
+    width: 155px;
+    max-width: 75%;
+    height: auto;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,.6));
 }
-.card{
- background:linear-gradient(145deg,#1c1b18,#101110);
- border:1px solid #8d713e;
- border-radius:22px;
- padding:28px 18px;
- box-shadow:0 15px 45px #0009;
+
+.brand {
+    color: #e8c77e;
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    text-shadow: 0 2px 10px #000;
 }
-.verify-icon{
- width:94px;
- height:94px;
- margin:0 auto 18px;
- position:relative;
+
+.arabic {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #f1d99f;
+    font-size: 23px;
+    margin: 18px 0 28px;
+    text-shadow: 0 2px 10px #000;
 }
-.spinner{
- width:94px;
- height:94px;
- border:4px solid #3a3325;
- border-top-color:#d6b46b;
- border-radius:50%;
- animation:spin .8s linear infinite;
+
+.card {
+    width: 100%;
+    max-width: 460px;
+    padding: 32px 22px;
+
+    background: rgba(8, 9, 9, 0.83);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid #bd9855;
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.75),
+        inset 0 0 25px rgba(212,175,90,.07);
 }
-@keyframes spin{
- to{transform:rotate(360deg)}
+
+.verification {
+    padding: 12px 0 20px;
 }
-.check{
- display:none;
- width:94px;
- height:94px;
+
+.icon-box {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 22px;
 }
-.check circle{
- fill:none;
- stroke:#26c76f;
- stroke-width:4;
- stroke-dasharray:290;
- stroke-dashoffset:290;
- animation:draw .65s ease forwards;
+
+.spinner {
+    width: 100px;
+    height: 100px;
+    border: 4px solid rgba(212,175,90,.2);
+    border-top: 4px solid #e9c779;
+    border-right: 4px solid #e9c779;
+    border-radius: 50%;
+
+    animation: rotate .8s linear infinite;
 }
-.check path{
- fill:none;
- stroke:#26c76f;
- stroke-width:7;
- stroke-linecap:round;
- stroke-linejoin:round;
- stroke-dasharray:80;
- stroke-dashoffset:80;
- animation:draw .5s ease .55s forwards;
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
 }
-@keyframes draw{
- to{stroke-dashoffset:0}
+
+.check-svg {
+    width: 100px;
+    height: 100px;
+    display: none;
 }
-.status{
- font-size:22px;
- color:#43db87;
- font-weight:bold;
- opacity:0;
- transition:opacity .5s;
+
+.check-svg circle {
+    fill: none;
+    stroke: #29d978;
+    stroke-width: 4;
+    stroke-dasharray: 290;
+    stroke-dashoffset: 290;
+    animation: drawCircle .65s ease forwards;
 }
-.substatus{
- color:#bcb8ae;
- font-size:13px;
- line-height:1.7;
- margin:12px 0;
+
+.check-svg path {
+    fill: none;
+    stroke: #29d978;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 80;
+    stroke-dashoffset: 80;
+    animation: drawCheck .5s ease .55s forwards;
 }
-.product{
- width:100%;
- max-width:290px;
- max-height:330px;
- object-fit:contain;
- border-radius:12px;
- margin:26px auto 15px;
+
+@keyframes drawCircle {
+    to {
+        stroke-dashoffset: 0;
+    }
 }
-h1{
- font-size:29px;
- letter-spacing:2px;
- color:#e9cf91;
- margin:10px 0;
+
+@keyframes drawCheck {
+    to {
+        stroke-dashoffset: 0;
+    }
 }
-.category{
- color:#aaa59a;
- letter-spacing:2px;
- font-size:12px;
+
+.status {
+    font-size: 23px;
+    font-weight: 700;
+    color: #43e58b;
+    opacity: 0;
+    transition: opacity .5s ease;
 }
-.divider{
- height:1px;
- background:linear-gradient(to right,transparent,#a88849,transparent);
- margin:24px 0;
+
+.status.show {
+    opacity: 1;
 }
-.price{
- font-size:30px;
- font-weight:bold;
- color:#e4c37e;
+
+.verification-message {
+    color: #c7c3b8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 13px;
 }
-.price small{
- font-size:14px;
+
+.divider {
+    width: 100%;
+    height: 1px;
+    margin: 26px 0;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #c5a05b,
+        transparent
+    );
 }
-.reviews{
- margin-top:18px;
- color:#c8c4ba;
- font-size:14px;
+
+.product-image {
+    width: 100%;
+    max-width: 285px;
+    max-height: 340px;
+    object-fit: contain;
+    border-radius: 14px;
+    margin: 10px auto 25px;
+    filter: drop-shadow(0 12px 18px rgba(0,0,0,.55));
 }
-.stars{
- color:#e5b94f;
- font-size:23px;
- letter-spacing:3px;
- margin-bottom:8px;
+
+.collection {
+    color: #c9aa6d;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
 }
-.footer{
- color:#8f8b82;
- font-size:11px;
- line-height:1.8;
- margin-top:32px;
+
+.product-title {
+    color: #f1d393;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0 0 16px;
+}
+
+.description {
+    color: #d0c9bd;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.price-label {
+    color: #bdb5a7;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #f0cc7d;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.price span {
+    font-size: 15px;
+    margin-right: 5px;
+}
+
+.reviews {
+    margin-top: 22px;
+}
+
+.stars {
+    color: #e9bb56;
+    font-size: 25px;
+    letter-spacing: 4px;
+}
+
+.review-count {
+    color: #c8c2b6;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.footer {
+    margin-top: 35px;
+    color: #e2d4b8;
+    font-size: 11px;
+    line-height: 2.1;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px #000;
+}
+
+@media (max-width: 480px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .page {
+        padding-top: 25px;
+    }
+
+    .card {
+        padding: 28px 17px;
+    }
+
+    .product-title {
+        font-size: 27px;
+    }
+
+    .arabic {
+        font-size: 21px;
+    }
 }
 </style>
 </head>
 
 <body>
-<main class="container">
 
-<img class="logo" src="LOGO-MAZAYA.JPG" alt="Mazaya Al Andalus Logo">
+<main class="page">
 
-<div class="brand">MAZAYA AL ANDALUS</div>
-<div class="arabic" lang="ar" dir="rtl">
-أصالةٌ من عبق الأندلس
-</div>
+    <!-- BRAND LOGO -->
+    <img
+        class="logo"
+        src="LOGO-MAZAYA.JPG"
+        alt="Mazaya Al Andalus Logo"
+    >
 
-<section class="card">
+    <div class="brand">
+        MAZAYA AL ANDALUS
+    </div>
 
-<div class="verify-icon">
-<div class="spinner" id="spinner"></div>
+    <div class="arabic" lang="ar" dir="rtl">
+        أصالةٌ من عبق الأندلس
+    </div>
 
-<svg class="check" id="check"
- viewBox="0 0 100 100"
- aria-label="Verification animation">
-<circle cx="50" cy="50" r="46"/>
-<path d="M27 51 L43 66 L73 34"/>
-</svg>
-</div>
+    <!-- MAIN CARD -->
+    <section class="card">
 
-<div class="status" id="status">
-Authenticity Verified
-</div>
+        <!-- VERIFICATION ANIMATION -->
+        <div class="verification">
 
-<p class="substatus" id="message" aria-live="polite">
-Verifying product information...
-</p>
+            <div class="icon-box">
 
-<div class="divider"></div>
+                <div
+                    class="spinner"
+                    id="spinner">
+                </div>
 
-<img class="product" src="HAJAR.JPG" alt="Hajar Aswad Product">
+                <svg
+                    class="check-svg"
+                    id="check"
+                    viewBox="0 0 100 100"
+                    role="img"
+                    aria-label="Green check mark"
+                >
+                    <circle cx="50" cy="50" r="46"/>
+                    <path d="M27 51 L43 66 L73 34"/>
+                </svg>
 
-<div class="category">EXCLUSIVE COLLECTION</div>
-<h1>HAJAR ASWAD</h1>
+            </div>
 
-<p class="substatus">
-An expression of timeless elegance,<br>
-inspired by the heritage of Al Andalus.
-</p>
+            <div class="status" id="status">
+                Authenticity Verified
+            </div>
 
-<div class="divider"></div>
+            <div
+                class="verification-message"
+                id="verificationMessage"
+                aria-live="polite"
+            >
+                Verifying product information...
+            </div>
 
-<div class="price">
-<small>SAR</small> 399
-</div>
+        </div>
 
-<div class="reviews">
-<div class="stars" aria-hidden="true">★★★★★</div>
-109 Customer Reviews
-</div>
+        <div class="divider"></div>
 
-</section>
+        <!-- PRODUCT IMAGE -->
+        <img
+            class="product-image"
+            src="HAJAR.JPG"
+            alt="Hajar Aswad Product"
+        >
 
-<div class="footer">
-MAZAYA AL ANDALUS<br>
-Elegance • Heritage • Authenticity<br>
-© 2026 MAZAYA AL ANDALUS
-</div>
+        <div class="collection">
+            EXCLUSIVE COLLECTION
+        </div>
+
+        <h1 class="product-title">
+            HAJAR ASWAD
+        </h1>
+
+        <p class="description">
+            A timeless expression of elegance,
+            inspired by the rich heritage
+            and beauty of Al Andalus.
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- PRICE -->
+        <div class="price-label">
+            PRODUCT PRICE
+        </div>
+
+        <div class="price">
+            <span>SAR</span>399
+        </div>
+
+        <!-- REVIEWS -->
+        <div class="reviews">
+
+            <div class="stars" aria-hidden="true">
+                ★★★★★
+            </div>
+
+            <div class="review-count">
+                109 Customer Reviews
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        MAZAYA AL ANDALUS<br>
+        ELEGANCE • HERITAGE • AUTHENTICITY<br>
+        © 2026 MAZAYA AL ANDALUS
+    </footer>
 
 </main>
 
 <script>
-window.addEventListener("DOMContentLoaded",function(){
- const spinner=document.getElementById("spinner");
- const check=document.getElementById("check");
- const status=document.getElementById("status");
- const message=document.getElementById("message");
+document.addEventListener("DOMContentLoaded", function () {
 
- setTimeout(function(){
-  spinner.style.display="none";
-  check.style.display="block";
+    const spinner = document.getElementById("spinner");
+    const check = document.getElementById("check");
+    const status = document.getElementById("status");
+    const message = document.getElementById("verificationMessage");
 
-  setTimeout(function(){
-   status.style.opacity="1";
-   message.textContent=
-    "Product information displayed successfully.";
-  },1050);
+    // Show the rotating gold circle for 2.5 seconds
+    setTimeout(function () {
 
- },2500);
+        spinner.style.display = "none";
+        check.style.display = "block";
+
+        // Wait for the green check drawing animation
+        setTimeout(function () {
+
+            status.classList.add("show");
+
+            message.textContent =
+                "Product information displayed successfully.";
+
+        }, 1100);
+
+    }, 2500);
+
 });
 </script>
 
